@@ -1,0 +1,5 @@
+rootProject.name = 'comp5348-online-store'
+
+// One Gradle subproject per deployable service.
+// Warehouse is an in-house component inside the Store (not a separate service).
+include 'store', 'bank', 'deliveryco', 'emailservice'

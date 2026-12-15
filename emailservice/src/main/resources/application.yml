@@ -1,0 +1,22 @@
+server:
+  port: ${EMAIL_PORT:8083}
+
+spring:
+  application:
+    name: emailservice
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:admin}
+    password: ${RABBITMQ_PASSWORD:admin}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  pattern:
+    # Timestamped logs are a spec requirement; orderId goes in MDC later.
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{orderId:-}] %logger{36} - %msg%n"

@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    # unique DB per Spring context (tests with @MockitoBean get their own context)
+    url: jdbc:h2:mem:${random.uuid};DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+store:
+  scheduling:
+    enabled: false   # tests drive the jobs directly

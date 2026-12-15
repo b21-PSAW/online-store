@@ -1,0 +1,72 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-*.local.properties
+*.pem
+*.key
+*.p12
+*.jks
+
+# Logs and runtime output
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+
+# Java / Gradle build output
+*.class
+*.jar
+.gradle/
+build/
+out/
+bin/
+target/
+
+# Keep Gradle wrapper artifacts committed
+!gradle/wrapper/gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!**/gradle/wrapper/gradle-wrapper.properties
+
+# Packaged artifacts and submission bundles
+*.war
+*.nar
+*.ear
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+.next/
+.nuxt/
+coverage/
+
+# Local databases / message broker state / temporary files
+*.db
+*.sqlite
+*.sqlite3
+data/
+tmp/
+temp/
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/

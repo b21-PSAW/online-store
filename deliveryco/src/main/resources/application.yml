@@ -1,0 +1,45 @@
+server:
+  port: ${DELIVERYCO_PORT:8082}
+
+deliveryco:
+  # REQUEST_RECEIVED -> PICKED_UP is one configurable delivery stage.
+  stage-delay-ms: ${DELIVERYCO_STAGE_DELAY_MS:5000}
+  # Probability of package loss at each stage, from 0.0 to 1.0.
+  loss-probability: ${DELIVERYCO_LOSS_PROBABILITY:0.05}
+
+spring:
+  application:
+    name: deliveryco-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/deliveryco_db
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:admin}
+    password: ${RABBITMQ_PASSWORD:admin}
+    publisher-confirm-type: simple
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  file:
+    name: ${DELIVERYCO_LOG_FILE:deliveryco/logs/deliveryco.log}
+  pattern:
+    # Timestamped logs are a spec requirement; orderId goes in MDC later.
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{orderId:-}] %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{orderId:-}] %logger{36} - %msg%n"
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7
+      total-size-cap: 100MB

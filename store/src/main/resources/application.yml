@@ -1,0 +1,52 @@
+server:
+  port: ${STORE_PORT:8084}
+  servlet:
+    session:
+      timeout: ${STORE_SESSION_TIMEOUT:30m}
+      cookie:
+        http-only: true
+        same-site: lax
+        # Keep false for local HTTP; enable for HTTPS deployments.
+        secure: ${STORE_SESSION_COOKIE_SECURE:false}
+
+spring:
+  application:
+    name: store-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/store_db
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:admin}
+    password: ${RABBITMQ_PASSWORD:admin}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  pattern:
+    # Timestamped logs are a spec requirement; orderId goes in MDC later.
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{orderId:-}] %logger{36} - %msg%n"
+
+store:
+  web:
+    security:
+      trusted-origins: ${STORE_TRUSTED_ORIGINS:http://localhost:5173}
+  scheduling:
+    enabled: true
+  payment:
+    poll-interval-ms: 1000   # how often STOCK_RESERVED orders are picked up for payment
+  cancellation-window-ms: 10000   # customer can cancel for this long after payment; then the delivery request is sent
+  delivery:
+    poll-interval-ms: 1000   # how often PAID orders past the window are dispatched
+  refund:
+    retry-interval-ms: 10000 # how often REFUND_PENDING refunds are retried (F6)
